@@ -11,5 +11,6 @@ struct ChatModel: Equatable, Identifiable {
     var id: String
     var user: String
     var message: String
+    var createdAt: Date
     var isUserSender: Bool
 }

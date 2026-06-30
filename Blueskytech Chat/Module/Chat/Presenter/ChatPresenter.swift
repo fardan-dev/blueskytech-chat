@@ -54,7 +54,13 @@ extension ChatPresenter {
                     break
                 }
             } receiveValue: { isSuccess in
-                let chatModel = ChatModel(id: "" ,user: "User \(user.capitalized)", message: message, isUserSender: true)
+                let chatModel = ChatModel(
+                    id: "",
+                    user: "User \(user.capitalized)",
+                    message: message,
+                    createdAt: Date(),
+                    isUserSender: true
+                )
                 self.chatsModel.append(chatModel)
                 self.scheduleLocalNotification(title: "User \(user.capitalized)", body: message)
             }
