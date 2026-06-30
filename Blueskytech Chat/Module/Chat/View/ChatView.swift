@@ -22,9 +22,9 @@ struct ChatView: View {
                         ScrollView {
                             ForEach(presenter.chatsModel, id: \.id) { chat in
                                 if chat.isUserSender {
-                                    senderBubbleView(user: chat.user, message: chat.message)
+                                    senderBubbleView(user: chat.user, message: chat.message, timestamp: chat.createdAt)
                                 } else {
-                                    receiverBubbleView(user: chat.user, message: chat.message)
+                                    receiverBubbleView(user: chat.user, message: chat.message, timestamp: chat.createdAt)
                                 }
                             }
                         }
@@ -40,9 +40,9 @@ struct ChatView: View {
                         ScrollView {
                             ForEach(presenter.chatsModel, id: \.id) { chat in
                                 if chat.isUserSender {
-                                    senderBubbleView(user: chat.user, message: chat.message)
+                                    senderBubbleView(user: chat.user, message: chat.message, timestamp: chat.createdAt)
                                 } else {
-                                    receiverBubbleView(user: chat.user, message: chat.message)
+                                    receiverBubbleView(user: chat.user, message: chat.message, timestamp: chat.createdAt)
                                 }
                             }
                         }
@@ -93,7 +93,7 @@ struct ChatView: View {
 }
 
 extension ChatView {
-    func senderBubbleView(user: String, message: String) -> some View {
+    func senderBubbleView(user: String, message: String, timestamp: Date) -> some View {
         HStack {
             Spacer()
             
@@ -109,6 +109,10 @@ extension ChatView {
                     .fontWeight(.regular)
                     .multilineTextAlignment(.leading)
                     .font(.caption)
+
+                Text(timestamp.formatted(date: .omitted, time: .shortened))
+                    .font(.caption2)
+                    .foregroundStyle(.gray)
             }
             .padding(8)
             .background(.white)
@@ -116,7 +120,7 @@ extension ChatView {
         }
     }
     
-    func receiverBubbleView(user: String, message: String) -> some View {
+    func receiverBubbleView(user: String, message: String, timestamp: Date) -> some View {
         VStack {
             HStack {
                 VStack(alignment: .leading, spacing: 8) {
@@ -128,6 +132,10 @@ extension ChatView {
                         .fontWeight(.regular)
                         .multilineTextAlignment(.leading)
                         .font(.caption)
+
+                    Text(timestamp.formatted(date: .omitted, time: .shortened))
+                        .font(.caption2)
+                        .foregroundStyle(.gray)
                 }
                 .padding(8)
                 .background(.white)

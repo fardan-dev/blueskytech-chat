@@ -14,6 +14,7 @@ final class ChatMapper {
                 id: "\(result.id)",
                 user: result.user == "left" ? "User Left" : "User Right",
                 message: result.message,
+                createdAt: result.createdAt,
                 isUserSender: result.user == userSender ? true : false
             )
         }
